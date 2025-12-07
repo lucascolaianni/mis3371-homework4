@@ -1,0 +1,581 @@
+/* Program name: hw4.css */
+/* Author: Lucas Colaianni */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #808080;
+    padding: 20px;
+    line-height: 1.6;
+    padding-bottom: 120px; /* Space for fixed footer */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: #808080;
+    border: 3px solid #000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* STICKY HEADER (Requirement #3) */
+.header {
+    background-color: rgb(2, 159, 244);
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 3px solid #000;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: background-color 0.4s ease-in-out;
+}
+
+.header.scrolled {
+    background-color: rgb(2, 159, 244);
+    opacity: 1.0;
+}
+
+.logo {
+    width: 80px;
+    height: auto;
+}
+
+.header h1 {
+    flex: 1;
+    text-align: center;
+    color: #000;
+    font-size: 36px;
+    margin: 0;
+}
+
+/* Dynamic date display */
+.date-display {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 12px;
+    text-align: right;
+    line-height: 1.3;
+}
+
+/* IFRAME STYLING (Requirement #2) */
+.iframe-container {
+    position: absolute;
+    top: 25%;
+    right: 15px;
+    width: 25%;
+    height: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.iframe-container iframe {
+    width: 95%;
+    height: 20%;
+    border: 1px solid black;
+}
+
+/* COOKIE WELCOME MESSAGE STYLING (Requirement #4) */
+#welcome1 {
+    margin-top: 20px;
+    font-size: 20px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-weight: normal;
+}
+
+#welcome2 {
+    margin-top: 20px;
+    font-size: 20px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-weight: normal;
+}
+
+/* Form styling */
+#registrationForm {
+    background-color: #808080;
+    padding: 30px;
+}
+
+fieldset {
+    border: none;
+    padding: 0;
+    margin-bottom: 30px;
+}
+
+legend {
+    font-weight: bold;
+    font-size: 28px;
+    color: #000;
+    text-align: center;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+label {
+    color: #000;
+    font-weight: bold;
+    font-size: 16px;
+    min-width: 150px;
+    text-align: right;
+    margin-right: 15px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+select {
+    padding: 8px 12px;
+    border: 2px solid #666;
+    background-color: #e8e8e8;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="password"]:focus,
+select:focus {
+    outline: 2px solid #000;
+    background-color: #fff;
+}
+
+/* Specific field widths */
+#firstName {
+    width: 180px;
+}
+
+#middleInitial {
+    width: 180px;
+}
+
+#lastName {
+    width: 180px;
+}
+
+#dobMonth,
+#dobDay {
+    width: 60px;
+}
+
+#dobYear {
+    width: 100px;
+}
+
+#ssn {
+    width: 180px;
+}
+
+#email {
+    width: 350px;
+}
+
+#phone {
+    width: 180px;
+}
+
+#address1,
+#address2 {
+    width: 350px;
+}
+
+#city {
+    width: 180px;
+}
+
+#state {
+    width: 200px;
+    background-color: #e8e8e8;
+    cursor: pointer;
+}
+
+#zipCode {
+    width: 180px;
+}
+
+#userId {
+    width: 250px;
+}
+
+#password,
+#confirmPassword {
+    width: 250px;
+}
+
+/* Date inputs inline */
+.date-inputs {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#dobMonth,
+#dobDay {
+    width: 60px;
+}
+
+#dobYear {
+    width: 100px;
+}
+
+.date-inputs span {
+    font-weight: bold;
+    font-size: 16px;
+    color: #000;
+}
+
+/* Radio and checkbox groups */
+.radio-group,
+.checkbox-group {
+    display: flex;
+    gap: 30px;
+    margin-left: 165px;
+    align-items: center;
+}
+
+.checkbox-group {
+    flex-wrap: wrap;
+    max-width: 600px;
+}
+
+.radio-group label,
+.checkbox-group label {
+    font-weight: normal;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: auto;
+    text-align: left;
+    margin-right: 0;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* Textarea styling */
+textarea {
+    width: 350px;
+    padding: 8px 12px;
+    border: 2px solid #666;
+    background-color: #e8e8e8;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    resize: vertical;
+    min-height: 60px;
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+textarea:focus {
+    outline: 2px solid #000;
+    background-color: #fff;
+}
+
+/* Slider styling */
+input[type="range"] {
+    width: 400px;
+    margin-left: 165px;
+    height: 30px;
+    cursor: pointer;
+}
+
+#symptomDisplay {
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: #000;
+    margin: 10px 0 10px 165px;
+    padding: 8px;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    width: 400px;
+}
+
+/* Error messages */
+.error-message {
+    display: block;
+    color: #ff0000;
+    font-size: 13px;
+    font-weight: bold;
+    margin-left: 165px;
+    min-height: 18px;
+    width: 100%;
+}
+
+/* Buttons */
+.button-group {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 30px;
+    padding: 20px 0;
+}
+
+button {
+    padding: 12px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    border: 2px solid #000;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+}
+
+/* disabled button state */
+button:disabled {
+    background-color: #cccccc;
+    color: #666666;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+#reviewBtn {
+    background-color: #5bc0de;
+    color: #000;
+}
+
+#reviewBtn:hover {
+    background-color: #46b8da;
+    transform: translateY(-2px);
+    box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+#review {
+    background-color: #f0ad4e;
+    color: #000;
+}
+
+#review:hover {
+    background-color: #ec971f;
+    transform: translateY(-2px);
+    box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+#submit,
+#submitBtn {
+    background-color: #5cb85c;
+    color: #000;
+}
+
+#submit:hover:not(:disabled),
+#submitBtn:hover {
+    background-color: #4cae4c;
+    transform: translateY(-2px);
+    box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Review Section */
+#reviewSection {
+    background-color: white;
+    margin: 20px;
+    padding: 30px;
+    border: 3px solid #000;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#reviewSection h2 {
+    color: #000;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 24px;
+}
+
+#reviewContent {
+    font-size: 14px;
+    line-height: 2;
+    color: #000;
+}
+
+.review-block {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #ccc;
+}
+
+.review-block:last-child {
+    border-bottom: none;
+}
+
+.review-block h3 {
+    color: #808080;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+/* Table styling for review section */
+.review-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+}
+
+.review-table tr {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.review-table tr:last-child {
+    border-bottom: none;
+}
+
+.review-table td {
+    padding: 8px 12px;
+    vertical-align: top;
+}
+
+.review-label {
+    font-weight: bold;
+    min-width: 220px;
+    color: #000;
+    width: 30%;
+}
+
+.review-value {
+    color: #333;
+    width: 50%;
+}
+
+.review-status {
+    font-weight: bold;
+    text-align: right;
+    width: 20%;
+}
+
+.pass {
+    color: #008000;
+}
+
+.error {
+    color: #ff0000;
+}
+
+/* Output table for reference code style review */
+.output {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+}
+
+.output tr {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.output tr:last-child {
+    border-bottom: none;
+}
+
+.output th {
+    background-color: #808080;
+    color: white;
+    padding: 10px;
+    text-align: center;
+}
+
+.output td {
+    padding: 8px 12px;
+    vertical-align: top;
+}
+
+.output td[align='right'] {
+    font-weight: bold;
+    color: #000;
+}
+
+.outputdata {
+    color: #333;
+}
+
+/* Validation states */
+input.validated-error {
+    border-color: #ff0000;
+    background-color: #ffe6e6;
+}
+
+input.validated-success {
+    border-color: #008000;
+    background-color: #e6ffe6;
+}
+
+/* Layout adjustments for inline fields */
+.form-group.inline {
+    display: flex;
+    gap: 30px;
+}
+
+/* Responsive design */
+@media (max-width: 900px) {
+    .container {
+        margin: 10px;
+    }
+    
+    .header h1 {
+        font-size: 24px;
+    }
+    
+    .form-group {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    label {
+        text-align: left;
+        margin-bottom: 5px;
+    }
+    
+    .radio-group,
+    .checkbox-group,
+    .error-message,
+    input[type="range"],
+    #symptomDisplay {
+        margin-left: 0;
+    }
+    
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="password"],
+    select,
+    textarea {
+        width: 100%;
+        max-width: 400px;
+    }
+    
+    .review-table {
+        font-size: 12px;
+    }
+    
+    .review-label,
+    .review-value,
+    .review-status {
+        display: block;
+        width: 100%;
+    }
+}

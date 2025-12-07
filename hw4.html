@@ -1,0 +1,338 @@
+<!-- 
+    Name: Lucas Colaianni
+    File: homework4.html
+    Date Created: 2025-10-25
+    Date Updated: 2025-12-07
+    Purpose: MIS 3371 Homework 4 
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration Form</title>
+    <link rel="stylesheet" href="hw4.css">
+</head>
+<body>
+    <div class="container">
+        <!-- STICKY HEADER  -->
+        <div class="header">
+            <img src="medicallogo.jpeg" alt="Medical Logo" class="logo">
+            <h1>MissouriCityCare Medical</h1>
+            <div class="date-display">Today's Date: <span id="today"></span></div>
+        </div>
+        
+        <!-- WELCOME MESSAGE  -->
+        <center>
+            <span id="welcome1"></span>
+            <span id="welcome2"></span>
+        </center>
+
+        <!-- IFRAME  -->
+        <div class="iframe-container">
+            <iframe class="frame" src="https://www.houstonhumane.org/" frameborder="0"></iframe>
+        </div>
+        
+        <form id="registrationForm" name="registrationForm" action="thankyou.html" novalidate>
+            <!-- Block 1: Personal Information -->
+            <fieldset>
+                <legend>Personal Information</legend>
+                
+                <div class="form-group">
+                    <label for="firstName">First Name:</label>
+                    <input type="text" id="firstName" name="firstName" 
+                           title="Enter your first name (1-30 characters, letters, apostrophes, and dashes only)"
+                           pattern="^[A-Za-z'\-]{1,30}$"
+                           maxlength="30" required
+                           onblur="validateFirstName()">
+                    <span class="error-message" id="firstNameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="middleInitial">Middle Initial:</label>
+                    <input type="text" id="middleInitial" name="middleInitial"
+                           title="Enter your middle initial (optional, one letter only)"
+                           pattern="^[A-Za-z]?$"
+                           maxlength="1"
+                           onblur="validateMiddleInitial()">
+                    <span class="error-message" id="middleInitialError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">Last Name:</label>
+                    <input type="text" id="lastName" name="lastName"
+                           title="Enter your last name (1-30 characters, letters, apostrophes, and dashes only)"
+                           pattern="^[A-Za-z'\-]{1,30}$"
+                           maxlength="30" required
+                           onblur="validateLastName()">
+                    <span class="error-message" id="lastNameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="dobMonth">Date of Birth:</label>
+                    <div class="date-inputs">
+                        <input type="text" id="dobMonth" name="dobMonth" placeholder="MM"
+                               title="Enter birth month (01-12)"
+                               pattern="^(0[1-9]|1[0-2])$"
+                               maxlength="2" required
+                               onblur="validateDate()">
+                        <span>/</span>
+                        <input type="text" id="dobDay" name="dobDay" placeholder="DD"
+                               title="Enter birth day (01-31)"
+                               pattern="^(0[1-9]|[12][0-9]|3[01])$"
+                               maxlength="2" required
+                               onblur="validateDate()">
+                        <span>/</span>
+                        <input type="text" id="dobYear" name="dobYear" placeholder="YYYY"
+                               title="Enter birth year (4 digits)"
+                               pattern="^\d{4}$"
+                               maxlength="4" required
+                               onblur="validateDate()">
+                    </div>
+                    <span class="error-message" id="dobError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender:</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="gender" value="Male"> Male</label>
+                        <label><input type="radio" name="gender" value="Female"> Female</label>
+                        <label><input type="radio" name="gender" value="Other"> Other</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Block 2: Contact Information -->
+            <fieldset>
+                <legend>Contact Information</legend>
+                
+                <div class="form-group">
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" name="email"
+                           title="Enter a valid email address in format: name@domain.tld"
+                           pattern="^[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                           required
+                           onblur="validateEmail()">
+                    <span class="error-message" id="emailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number:</label>
+                    <input type="tel" id="phone" name="phone"
+                           title="Enter phone number in format: 000-000-0000"
+                           pattern="^\d{3}-\d{3}-\d{4}$"
+                           placeholder="000-000-0000"
+                           oninput="formatPhoneOnInput()"
+                           onblur="validatePhone()">
+                    <span class="error-message" id="phoneError"></span>
+                </div>
+            </fieldset>
+
+            <!-- Block 3: Address -->
+            <fieldset>
+                <legend>Address</legend>
+                
+                <div class="form-group">
+                    <label for="address1">Address Line 1:</label>
+                    <input type="text" id="address1" name="address1"
+                           title="Enter your street address (2-30 characters)"
+                           minlength="2"
+                           maxlength="30" required
+                           onblur="validateAddress1()">
+                    <span class="error-message" id="address1Error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="address2">Address Line 2:</label>
+                    <input type="text" id="address2" name="address2"
+                           title="Enter apartment, suite, or unit number (optional, 2-30 characters)"
+                           minlength="2"
+                           maxlength="30"
+                           onblur="validateAddress2()">
+                    <span class="error-message" id="address2Error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="city">City:</label>
+                    <input type="text" id="city" name="city"
+                           title="Enter your city (2-30 characters)"
+                           minlength="2"
+                           maxlength="30" required
+                           onblur="validateCity()">
+                    <span class="error-message" id="cityError"></span>
+                </div>
+
+                <!-- STATE LOADED VIA FETCH API  -->
+                <div class="form-group">
+                    <label for="state">State:</label>
+                    <select id="state" name="state" 
+                            title="Select your state"
+                            required
+                            onchange="validateState()">
+                        <option value="">Select a state</option>
+                    </select>
+                    <span class="error-message" id="stateError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="zipCode">Zip Code:</label>
+                    <input type="text" id="zipCode" name="zipCode"
+                           title="Enter zip code (5 digits only)"
+                           pattern="^\d{5}$"
+                           maxlength="5" required
+                           onblur="validateZipCode()">
+                    <span class="error-message" id="zipCodeError"></span>
+                </div>
+            </fieldset>
+
+            <!-- Block 4: Medical History -->
+            <fieldset>
+                <legend>Medical History</legend>
+                
+                <div class="form-group">
+                    <label>Have you had any of the following? (Check all that apply)</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="conditions" value="Chicken Pox"> Chicken Pox</label>
+                        <label><input type="checkbox" name="conditions" value="Measles"> Measles</label>
+                        <label><input type="checkbox" name="conditions" value="Mumps"> Mumps</label>
+                        <label><input type="checkbox" name="conditions" value="Heart Disease"> Heart Disease</label>
+                        <label><input type="checkbox" name="conditions" value="Diabetic"> Diabetic</label>
+                        <label><input type="checkbox" name="conditions" value="Covid-19"> Covid-19</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Do you currently have stable housing?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="housing" value="Yes"> Yes</label>
+                        <label><input type="radio" name="housing" value="No"> No</label>
+                        <label><input type="radio" name="housing" value="Unsure"> Unsure</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Have you been vaccinated?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="vaccinated" value="Yes"> Yes</label>
+                        <label><input type="radio" name="vaccinated" value="No"> No</label>
+                        <label><input type="radio" name="vaccinated" value="Unsure"> Unsure</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Level of pain indicated:</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="painLevel" value="None"> None</label>
+                        <label><input type="radio" name="painLevel" value="Mild"> Mild</label>
+                        <label><input type="radio" name="painLevel" value="Moderate"> Moderate</label>
+                        <label><input type="radio" name="painLevel" value="Severe"> Severe</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="symptoms">Describe your symptoms:</label>
+                    <textarea id="symptoms" name="symptoms" rows="4"
+                              title="Describe your current symptoms (optional)"></textarea>
+                </div>
+            </fieldset>
+
+            <!-- Slider Section -->
+            <fieldset>
+                <legend>Rate Your Symptoms (1-10)</legend>
+                <div class="form-group">
+                    <label for="symptomSlider">Rate Your Symptoms (1-10):</label>
+                    <input type="range" id="symptomSlider" name="symptomSlider"
+                           min="1" max="10" value="1" step="1"
+                           title="Slide to rate your symptoms from 1 to 10">
+                    <div id="symptomDisplay">1</div>
+                </div>
+            </fieldset>
+
+            <!-- Text Area for Additional Info -->
+            <fieldset>
+                <legend>Additional Information</legend>
+                <div class="form-group">
+                    <label for="additionalInfo">Additional comments (optional):</label>
+                    <textarea id="additionalInfo" name="additionalInfo" rows="4"
+                              title="Enter any additional information you'd like to share"></textarea>
+                </div>
+            </fieldset>
+
+            <!-- Account Information -->
+            <fieldset>
+                <legend>Account Setup</legend>
+                
+                <div class="form-group">
+                    <label for="ssn">Social Security Number:</label>
+                    <input type="password" id="ssn" name="ssn"
+                           title="Enter your social security number (format: 000-00-0000)"
+                           pattern="^\d{3}-\d{2}-\d{4}$"
+                           placeholder="000-00-0000"
+                           maxlength="11" required
+                           oninput="formatSSNOnInput()"
+                           onblur="validateSSN()">
+                    <span class="error-message" id="ssnError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="userId">User ID:</label>
+                    <input type="text" id="userId" name="userId"
+                           title="Enter desired user ID (5-20 characters, must start with a letter, letters/numbers/underscore/dash allowed, no spaces)"
+                           pattern="^[A-Za-z][A-Za-z0-9_\-]{4,19}$"
+                           minlength="5"
+                           maxlength="20" required
+                           onblur="validateUserId()">
+                    <span class="error-message" id="userIdError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password"
+                           title="Enter password (8-30 characters, must contain at least 1 uppercase, 1 lowercase, 1 number, and 1 special character)"
+                           minlength="8"
+                           maxlength="30" required
+                           oninput="validatePassword()"
+                           onblur="validatePassword()"
+                           onfocus="validatePassword()">
+                    <span class="error-message" id="passwordError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password:</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword"
+                           title="Re-enter your password to confirm"
+                           minlength="8"
+                           maxlength="30" required
+                           oninput="validateConfirmPassword()"
+                           onblur="validateConfirmPassword()"
+                           onfocus="validateConfirmPassword()">
+                    <span class="error-message" id="confirmPasswordError"></span>
+                </div>
+
+                <!-- REMEMBER ME CHECKBOX  -->
+                <div class="form-group">
+                    <label for="rememberMe">Remember Me:</label>
+                    <input type="checkbox" id="rememberMe" name="rememberMe" checked>
+                </div>
+            </fieldset>
+
+            <div class="button-group">
+                <button type="button" id="reviewBtn" onclick="validateEverything()">Validate</button>
+                <button type="button" id="review" onclick="reviewInput()">Review</button>
+                <button type="submit" id="submit" style="display: none;">Submit</button>
+            </div>
+        </form>
+
+        <!-- Review Section -->
+        <div id="reviewSection" style="display: none;">
+            <h2>PLEASE REVIEW THIS INFORMATION</h2>
+            <div id="reviewContent"></div>
+        </div>
+    </div>
+
+    <!-- FOOTER  -->
+    <iframe src="footer.html" width="100%" height="100px" title="footer"></iframe>
+
+    <script src="hw4.js"></script>
+</body>
+</html>
