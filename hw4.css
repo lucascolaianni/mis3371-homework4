@@ -23,7 +23,7 @@ body {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
 }
 
-/* STICKY HEADER (Requirement #3) */
+/* STICKY HEADER */
 .header {
     background-color: rgb(2, 159, 244);
     padding: 15px 30px;
@@ -66,7 +66,7 @@ body {
     line-height: 1.3;
 }
 
-/* IFRAME STYLING (Requirement #2) */
+/* IFRAME STYLING */
 .iframe-container {
     position: absolute;
     top: 25%;
@@ -83,7 +83,7 @@ body {
     border: 1px solid black;
 }
 
-/* COOKIE WELCOME MESSAGE STYLING (Requirement #4) */
+/* COOKIE WELCOME MESSAGE STYLING */
 #welcome1 {
     margin-top: 20px;
     font-size: 20px;
