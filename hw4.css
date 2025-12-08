@@ -12,7 +12,7 @@ body {
     background-color: #808080;
     padding: 20px;
     line-height: 1.6;
-    padding-bottom: 120px; /* Space for fixed footer */
+    padding-bottom: 120px; 
 }
 
 .container {
@@ -477,7 +477,7 @@ button:active:not(:disabled) {
     color: #ff0000;
 }
 
-/* Output table for reference code style review */
+/* Output table for reference */
 .output {
     width: 100%;
     border-collapse: collapse;
