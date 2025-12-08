@@ -1,8 +1,7 @@
 // Program name: hw4.js
 // Author: Lucas Colaianni
-// Updated with: Fetch API, Cookies, Local Storage
 
-// ==================== COOKIE HELPERS (Requirement #4) ====================
+// ==================== COOKIE HELPERS ====================
 function setCookie(name, cvalue, expiryDays) {
     const d = new Date();
     d.setTime(d.getTime() + (expiryDays * 24 * 60 * 60 * 1000));
@@ -30,7 +29,7 @@ function deleteAllCookies() {
     });
 }
 
-// ==================== LOCAL STORAGE HELPERS (Requirement #5) ====================
+// ==================== LOCAL STORAGE HELPERS ====================
 const LS_KEY = "medicalFormData";
 const nonSecureFields = [
     "firstName", "middleInitial", "lastName",
@@ -100,7 +99,7 @@ function clearFormLocalStorage() {
     localStorage.removeItem(LS_KEY);
 }
 
-// ==================== FETCH API: LOAD STATES (Requirement #1) ====================
+// ==================== FETCH API: LOAD STATES ====================
 async function loadStateOptions() {
     const stateSelect = document.getElementById("state");
     if (!stateSelect) return;
@@ -618,7 +617,7 @@ window.addEventListener('load', function() {
     // Load states via Fetch API
     loadStateOptions();
     
-    // Cookie handling: Welcome returning users
+    // Cookie handling Welcome returning users
     const firstName = getCookie("firstName");
     if (firstName !== "") {
         const isUser = confirm("Welcome back, " + firstName + "! Is this you?");
@@ -651,7 +650,7 @@ window.addEventListener('load', function() {
         }
     }
     
-    // Local Storage: attach blur/change to all NON-SECURE fields
+    // Local Storage attach blur/change to all NON-SECURE fields
     nonSecureFields.forEach(function(id) {
         const el = document.getElementById(id);
         if (!el) return;
